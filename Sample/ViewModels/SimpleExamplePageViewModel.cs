@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sample.Enums;
-using Sample.UtilitiesExamples;
+using Sample.Examples;
 
 namespace Sample.ViewModels;
 

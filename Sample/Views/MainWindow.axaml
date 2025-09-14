@@ -105,15 +105,11 @@
             <TabItem Header="TextPath">
                 <pages:TextPathPageView />
             </TabItem>
+      
+            <TabItem Header="Anchor">
+                <pages:AnchorDemoPage />
+            </TabItem>      
             
-            <TabItem Header="AlphabeticalScrollViewer">
-                <pages:AlphabeticalScrollViewerPage />
-            </TabItem>
-
-            <TabItem Header="UniversalGroupScrollViewer">
-                <pages:UniversalGroupScrollViewerPage />
-            </TabItem>
-
             <TabItem Header="RunningText">
                 <pages:RunningTextPageView />
             </TabItem>

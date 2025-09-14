@@ -17,10 +17,10 @@ public class TextPath : global::Avalonia.Controls.Control
     public static readonly StyledProperty<FontFamily> FontFamilyProperty =
         TextBlock.FontFamilyProperty.AddOwner<TextPath>();
 
-    public static readonly StyledProperty<double> FontSizeProperty = AvaloniaProperty.Register<TextPath, double>(
-        nameof(FontSize),
-        defaultValue: 12.0
-    );
+    public static readonly StyledProperty<double> FontSizeProperty = AvaloniaProperty.Register<
+        TextPath,
+        double
+    >(nameof(FontSize), defaultValue: 12.0);
 
     public static readonly StyledProperty<FontStretch> FontStretchProperty =
         TextBlock.FontStretchProperty.AddOwner<TextPath>();
@@ -31,34 +31,36 @@ public class TextPath : global::Avalonia.Controls.Control
     public static readonly StyledProperty<FontWeight> FontWeightProperty =
         TextBlock.FontWeightProperty.AddOwner<TextPath>();
 
-    public static readonly StyledProperty<Point> OriginProperty = AvaloniaProperty.Register<TextPath, Point>(
-        nameof(Origin)
-    );
+    public static readonly StyledProperty<Point> OriginProperty = AvaloniaProperty.Register<
+        TextPath,
+        Point
+    >(nameof(Origin));
 
-    public static readonly StyledProperty<string> TextProperty = AvaloniaProperty.Register<TextPath, string>(
-        nameof(Text),
-        string.Empty
-    );
+    public static readonly StyledProperty<string> TextProperty = AvaloniaProperty.Register<
+        TextPath,
+        string
+    >(nameof(Text), string.Empty);
 
     public static readonly StyledProperty<IBrush?> ForegroundProperty =
         TextBlock.ForegroundProperty.AddOwner<TextPath>();
 
-    public static readonly StyledProperty<IBrush?> StrokeProperty = AvaloniaProperty.Register<TextPath, IBrush?>(
-        nameof(Stroke)
-    );
+    public static readonly StyledProperty<IBrush?> StrokeProperty = AvaloniaProperty.Register<
+        TextPath,
+        IBrush?
+    >(nameof(Stroke));
 
-    public static readonly StyledProperty<double> StrokeThicknessProperty = AvaloniaProperty.Register<TextPath, double>(
-        nameof(StrokeThickness),
-        1.0
-    );
+    public static readonly StyledProperty<double> StrokeThicknessProperty =
+        AvaloniaProperty.Register<TextPath, double>(nameof(StrokeThickness), 1.0);
 
-    public static readonly StyledProperty<double> LetterSpacingProperty = AvaloniaProperty.Register<TextPath, double>(
-        nameof(LetterSpacing)
-    );
+    public static readonly StyledProperty<double> LetterSpacingProperty = AvaloniaProperty.Register<
+        TextPath,
+        double
+    >(nameof(LetterSpacing));
 
-    public static readonly StyledProperty<string?> PlaceholderProperty = AvaloniaProperty.Register<TextPath, string?>(
-        nameof(Placeholder)
-    );
+    public static readonly StyledProperty<string?> PlaceholderProperty = AvaloniaProperty.Register<
+        TextPath,
+        string?
+    >(nameof(Placeholder));
 
     #endregion
 
@@ -290,7 +292,11 @@ public class TextPath : global::Avalonia.Controls.Control
             CreateTextGeometry();
         }
 
-        if (_textGeometry?.Bounds == null || _textGeometry.Bounds.Width == 0 || _textGeometry.Bounds.Height == 0)
+        if (
+            _textGeometry?.Bounds == null
+            || _textGeometry.Bounds.Width == 0
+            || _textGeometry.Bounds.Height == 0
+        )
         {
             return new Size(0, 0);
         }
@@ -301,7 +307,10 @@ public class TextPath : global::Avalonia.Controls.Control
         double width = bounds.Width + strokeOffset * 2;
         double height = bounds.Height + strokeOffset * 2;
 
-        return new Size(Math.Min(availableSize.Width, width), Math.Min(availableSize.Height, height));
+        return new Size(
+            Math.Min(availableSize.Width, width),
+            Math.Min(availableSize.Height, height)
+        );
     }
 
     private void CreateTextGeometry()
@@ -352,7 +361,11 @@ public class TextPath : global::Avalonia.Controls.Control
             var combinedGeometry = geometries[0];
             for (int i = 1; i < geometries.Count; i++)
             {
-                combinedGeometry = new CombinedGeometry(GeometryCombineMode.Union, combinedGeometry, geometries[i]);
+                combinedGeometry = new CombinedGeometry(
+                    GeometryCombineMode.Union,
+                    combinedGeometry,
+                    geometries[i]
+                );
             }
             _textGeometry = combinedGeometry;
         }

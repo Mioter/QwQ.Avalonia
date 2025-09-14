@@ -4,7 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using QwQ.Avalonia.Utilities.TaskManager;
 
-namespace Sample.UtilitiesExamples;
+namespace Sample.Examples;
 
 /// <summary>
 /// TaskManager使用示例演示
@@ -371,7 +371,7 @@ public static class TaskManagerExample
 
         if (result.Results == null)
             return;
-        
+
         foreach (string itemResult in result.Results)
         {
             Console.WriteLine($"- {itemResult}");

@@ -74,21 +74,6 @@
         </ControlTemplate>
     </Styles.Resources>
 
-    <!-- 基础样式 -->
-    <Style Selector="local|RunningText">
-        <Setter Property="Padding" Value="8 4" />
-        <Setter Property="UseLayoutRounding" Value="True" />
-        <Setter Property="IsHitTestVisible" Value="False" />
-        <Setter Property="ClipToBounds" Value="True" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="CornerRadius" Value="4" />
-        <Setter Property="FontSize" Value="14" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="FontStyle" Value="Normal" />
-    </Style>
-
     <!-- 占位符样式 -->
     <Style Selector="local|RunningText:placeholder">
         <Setter Property="Foreground" Value="{DynamicResource TextBlockTertiaryForeground}" />
@@ -112,16 +97,18 @@
         <Setter Property="Template" Value="{StaticResource RunningText.Template.Vertical}" />
     </Style>
 
-    <!-- 悬停效果 -->
+    <!--
+    ~1~ 悬停效果 @1@
     <Style Selector="local|RunningText:pointerover">
         <Setter Property="Background" Value="{DynamicResource ControlBackgroundPointerOver}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrushPointerOver}" />
     </Style>
 
-    <!-- 焦点效果 -->
+    ~1~ 焦点效果 @1@
     <Style Selector="local|RunningText:focus">
         <Setter Property="BorderBrush" Value="{DynamicResource FocusBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
     </Style>
+    -->
 
 </Styles>

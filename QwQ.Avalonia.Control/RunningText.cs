@@ -18,14 +18,17 @@ public enum RunningDirection
     /// 从右往左
     /// </summary>
     RightToLeft,
+
     /// <summary>
     /// 从左往右
     /// </summary>
     LeftToRight,
+
     /// <summary>
     /// 从下往上
     /// </summary>
     BottomToTop,
+
     /// <summary>
     /// 从上往下
     /// </summary>
@@ -45,7 +48,7 @@ public enum RunningMode
     /// <summary>
     /// 往返滚动
     /// </summary>
-    Bounce
+    Bounce,
 }
 
 /// <summary>
@@ -57,16 +60,16 @@ public enum RunningBehavior
     /// 自动选择：文本超出时滚动，否则静态显示
     /// </summary>
     Auto,
-    
+
     /// <summary>
     /// 强制滚动：无论文本是否超出都滚动
     /// </summary>
     Always,
-    
+
     /// <summary>
     /// 暂停滚动：不执行滚动动画
     /// </summary>
-    Pause
+    Pause,
 }
 
 /// <summary>
@@ -83,8 +86,10 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 要滚动的文本内容
     /// </summary>
-    public static readonly StyledProperty<string> TextProperty =
-        AvaloniaProperty.Register<RunningText, string>(nameof(Text));
+    public static readonly StyledProperty<string> TextProperty = AvaloniaProperty.Register<
+        RunningText,
+        string
+    >(nameof(Text));
 
     public string Text
     {
@@ -95,8 +100,10 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 文本间距，NaN为自动计算
     /// </summary>
-    public static readonly StyledProperty<double> SpaceProperty =
-        AvaloniaProperty.Register<RunningText, double>(nameof(Space), double.NaN);
+    public static readonly StyledProperty<double> SpaceProperty = AvaloniaProperty.Register<
+        RunningText,
+        double
+    >(nameof(Space), double.NaN);
 
     public double Space
     {
@@ -107,8 +114,10 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 滚动速度（像素/秒）
     /// </summary>
-    public static readonly StyledProperty<double> SpeedProperty =
-        AvaloniaProperty.Register<RunningText, double>(nameof(Speed), 120d);
+    public static readonly StyledProperty<double> SpeedProperty = AvaloniaProperty.Register<
+        RunningText,
+        double
+    >(nameof(Speed), 120d);
 
     public double Speed
     {
@@ -131,8 +140,10 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 滚动模式
     /// </summary>
-    public static readonly StyledProperty<RunningMode> ModeProperty =
-        AvaloniaProperty.Register<RunningText, RunningMode>(nameof(Mode));
+    public static readonly StyledProperty<RunningMode> ModeProperty = AvaloniaProperty.Register<
+        RunningText,
+        RunningMode
+    >(nameof(Mode));
 
     public RunningMode Mode
     {
@@ -180,7 +191,16 @@ public class RunningText : TemplatedControl
 
     static RunningText()
     {
-        AffectsMeasure<RunningText>(TextProperty, SpaceProperty, SpeedProperty, DirectionProperty, PlaceholderTextProperty, ModeProperty, TextAlignmentProperty, BehaviorProperty);
+        AffectsMeasure<RunningText>(
+            TextProperty,
+            SpaceProperty,
+            SpeedProperty,
+            DirectionProperty,
+            PlaceholderTextProperty,
+            ModeProperty,
+            TextAlignmentProperty,
+            BehaviorProperty
+        );
         IsVisibleProperty.Changed.AddClassHandler<RunningText>((x, _) => x.BeginUpdate());
     }
 
@@ -204,7 +224,7 @@ public class RunningText : TemplatedControl
 
         // 订阅事件
         SubscribeToEvents();
-        
+
         // 开始更新
         BeginUpdate();
     }
@@ -212,24 +232,24 @@ public class RunningText : TemplatedControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        
+
         // 检查是否需要更新
         if (IsPropertyAffectingUpdate(change.Property))
         {
             BeginUpdate();
         }
     }
-        
+
     private void OnSizeChanged(object? sender, SizeChangedEventArgs e)
     {
         if (sender is TextBlock && _ignoreSizeChanges)
             return;
-        
+
         BeginUpdate();
     }
 
     private CancellationTokenSource? _delayUpdateCts;
-    
+
     /// <summary>
     /// 延迟更新，避免多个事件同时触发时重复执行
     /// </summary>
@@ -238,16 +258,19 @@ public class RunningText : TemplatedControl
         _delayUpdateCts?.Cancel();
         _delayUpdateCts = new CancellationTokenSource();
         var token = _delayUpdateCts.Token;
-        
-        Dispatcher.UIThread.InvokeAsync(() =>
-        {
-            if (!token.IsCancellationRequested)
-                Update();
-        }, DispatcherPriority.Loaded);
+
+        Dispatcher.UIThread.InvokeAsync(
+            () =>
+            {
+                if (!token.IsCancellationRequested)
+                    Update();
+            },
+            DispatcherPriority.Loaded
+        );
     }
 
     private CancellationTokenSource? _animationCts;
-    
+
     /// <summary>
     /// 执行更新逻辑
     /// </summary>
@@ -255,14 +278,14 @@ public class RunningText : TemplatedControl
     {
         // 停止当前动画
         StopCurrentAnimation();
-        
+
         // 重置标志
         _ignoreSizeChanges = false;
 
         // 验证控件状态
         if (!IsValidForUpdate())
             return;
-        
+
         // 重置文本块属性
         ResetTextBlockProperties();
 
@@ -284,7 +307,7 @@ public class RunningText : TemplatedControl
             HandleStaticDisplay();
             return;
         }
-        
+
         // 执行滚动动画
         ExecuteScrollAnimation();
     }
@@ -327,7 +350,7 @@ public class RunningText : TemplatedControl
     /// </summary>
     private bool ShouldScroll()
     {
-        bool shouldScroll = IsHorizontalDirection() 
+        bool shouldScroll = IsHorizontalDirection()
             ? _txt1!.DesiredSize.Width > _canvas!.Bounds.Width
             : _txt1!.DesiredSize.Height > _canvas!.Bounds.Height;
 
@@ -336,7 +359,7 @@ public class RunningText : TemplatedControl
             RunningBehavior.Auto => shouldScroll,
             RunningBehavior.Always => true,
             RunningBehavior.Pause => false,
-            _ => shouldScroll
+            _ => shouldScroll,
         };
     }
 
@@ -369,7 +392,7 @@ public class RunningText : TemplatedControl
             _txt1.Width = _canvas.Bounds.Width;
             _txt1.TextAlignment = TextAlignment;
         }
-        
+
         // 垂直居中
         double top = (_canvas.Bounds.Height - _txt1.Bounds.Height) / 2;
         Canvas.SetTop(_txt1, Math.Max(0, top));
@@ -425,7 +448,7 @@ public class RunningText : TemplatedControl
     private void CreateHorizontalAnimation(bool isRightToLeft)
     {
         var (from, to, length) = CalculateHorizontalParameters(isRightToLeft);
-        
+
         if (Mode == RunningMode.Bounce)
         {
             CreateBounceAnimation(Canvas.LeftProperty, from, to);
@@ -442,7 +465,7 @@ public class RunningText : TemplatedControl
     private void CreateVerticalAnimation(bool isBottomToTop)
     {
         var (from, to, length) = CalculateVerticalParameters(isBottomToTop);
-        
+
         if (Mode == RunningMode.Bounce)
         {
             CreateBounceAnimation(Canvas.TopProperty, from, to);
@@ -456,7 +479,9 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 计算水平方向参数
     /// </summary>
-    private (double from, double to, double length) CalculateHorizontalParameters(bool isRightToLeft)
+    private (double from, double to, double length) CalculateHorizontalParameters(
+        bool isRightToLeft
+    )
     {
         double canvasWidth = _canvas!.Bounds.Width;
         double textWidth = _txt1!.Bounds.Width;
@@ -469,9 +494,14 @@ public class RunningText : TemplatedControl
             (from, to) = (to, from);
         }
 
-        double length = double.IsNaN(Space) || Space < 0
-            ? textWidth < canvasWidth ? canvasWidth : textWidth + canvasWidth
-            : textWidth < canvasWidth - Space ? canvasWidth : textWidth + Space;
+        double length =
+            double.IsNaN(Space) || Space < 0
+                ? textWidth < canvasWidth
+                    ? canvasWidth
+                    : textWidth + canvasWidth
+                : textWidth < canvasWidth - Space
+                    ? canvasWidth
+                    : textWidth + Space;
 
         return (from, to, length);
     }
@@ -492,9 +522,14 @@ public class RunningText : TemplatedControl
             (from, to) = (to, from);
         }
 
-        double length = double.IsNaN(Space) || Space < 0
-            ? textHeight < canvasHeight ? canvasHeight : textHeight + canvasHeight
-            : textHeight < canvasHeight - Space ? canvasHeight : textHeight + Space;
+        double length =
+            double.IsNaN(Space) || Space < 0
+                ? textHeight < canvasHeight
+                    ? canvasHeight
+                    : textHeight + canvasHeight
+                : textHeight < canvasHeight - Space
+                    ? canvasHeight
+                    : textHeight + Space;
 
         return (from, to, length);
     }
@@ -505,7 +540,7 @@ public class RunningText : TemplatedControl
     private void CreateBounceAnimation(AvaloniaProperty property, double from, double to)
     {
         _txt2!.IsVisible = false;
-        
+
         double moveDuration = Math.Abs(to - from) / Speed;
         const int pauseDuration = 1; // 1秒暂停
         double totalDuration = moveDuration + pauseDuration;
@@ -523,17 +558,22 @@ public class RunningText : TemplatedControl
                 new KeyFrame { Cue = new Cue(1), Setters = { new Setter(property, to) } },
             },
         };
-        
+
         animation.RunAsync(_txt1!, _animationCts!.Token);
     }
 
     /// <summary>
     /// 创建循环动画
     /// </summary>
-    private void CreateCycleAnimation(AvaloniaProperty property, double from, double to, double length)
+    private void CreateCycleAnimation(
+        AvaloniaProperty property,
+        double from,
+        double to,
+        double length
+    )
     {
         _txt2!.IsVisible = true;
-        
+
         // 设置初始位置
         if (property == Canvas.LeftProperty)
         {
@@ -552,8 +592,21 @@ public class RunningText : TemplatedControl
         var totalTime = beginTime + beginTime;
 
         // 创建两个错开的动画
-        var animation1 = CreateKeyFrameAnimation(property, from, to, totalTime, duration / totalTime);
-        var animation2 = CreateKeyFrameAnimation(property, from, to, totalTime, duration / totalTime, beginTime);
+        var animation1 = CreateKeyFrameAnimation(
+            property,
+            from,
+            to,
+            totalTime,
+            duration / totalTime
+        );
+        var animation2 = CreateKeyFrameAnimation(
+            property,
+            from,
+            to,
+            totalTime,
+            duration / totalTime,
+            beginTime
+        );
 
         animation1.RunAsync(_txt1!, _animationCts!.Token);
         animation2.RunAsync(_txt2!, _animationCts.Token);
@@ -562,7 +615,14 @@ public class RunningText : TemplatedControl
     /// <summary>
     /// 创建关键帧动画
     /// </summary>
-    private static Animation CreateKeyFrameAnimation(AvaloniaProperty property, double from, double to, TimeSpan duration, double movePercent, TimeSpan? delay = null)
+    private static Animation CreateKeyFrameAnimation(
+        AvaloniaProperty property,
+        double from,
+        double to,
+        TimeSpan duration,
+        double movePercent,
+        TimeSpan? delay = null
+    )
     {
         var animation = new Animation
         {
@@ -622,14 +682,14 @@ public class RunningText : TemplatedControl
     /// </summary>
     private static bool IsPropertyAffectingUpdate(AvaloniaProperty? property)
     {
-        return property == TextProperty ||
-               property == SpaceProperty ||
-               property == SpeedProperty ||
-               property == DirectionProperty ||
-               property == PlaceholderTextProperty ||
-               property == ModeProperty ||
-               property == TextAlignmentProperty ||
-               property == BehaviorProperty;
+        return property == TextProperty
+            || property == SpaceProperty
+            || property == SpeedProperty
+            || property == DirectionProperty
+            || property == PlaceholderTextProperty
+            || property == ModeProperty
+            || property == TextAlignmentProperty
+            || property == BehaviorProperty;
     }
 
     /// <summary>

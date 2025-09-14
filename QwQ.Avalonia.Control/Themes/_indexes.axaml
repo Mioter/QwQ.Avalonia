@@ -4,11 +4,10 @@
         <ResourceDictionary>
             <!-- Add Resources Here -->
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="IndexControl.axaml" />
                 <ResourceInclude Source="ChoiceControl.axaml" />
-                <ResourceInclude Source="AlphabeticalScrollViewer.axaml" />
-                <ResourceInclude Source="UniversalGroupScrollViewer.axaml"/>
                 <!--<ResourceInclude Source="SwitchControl.axaml"/>-->
+                <ResourceInclude Source="Anchor.axaml" />
+                <ResourceInclude Source="AnchorItem.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>

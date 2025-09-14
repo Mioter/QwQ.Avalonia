@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:anchorControl="clr-namespace:QwQ.Avalonia.Control.AnchorControl;assembly=QwQ.Avalonia.Control"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Sample.Views.Pages.AnchorDemoPage">
+
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+
+        
+        <ListBox Name="ListBox">
+            <ListBoxItem>测试1</ListBoxItem>
+            <ListBoxItem>测试2</ListBoxItem>
+            <ListBoxItem>测试3</ListBoxItem>
+            <ListBoxItem>测试4</ListBoxItem>
+            <ListBoxItem>测试5</ListBoxItem>
+            <ListBoxItem>测试6</ListBoxItem>
+        </ListBox>
+
+        <anchorControl:Anchor Grid.Column="1" IndexSource="{Binding ElementName=ListBox}">
+            
+            <anchorControl:Anchor.HeaderTemplate>
+
+                <DataTemplate DataType="x:String">
+                    <Panel>
+                        <TextBlock FontSize="16" Text="{Binding}" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Separator VerticalAlignment="Bottom" Margin="0" />
+                    </Panel>
+                </DataTemplate>
+
+            </anchorControl:Anchor.HeaderTemplate>
+
+            <anchorControl:AnchorItem Header="测试1">
+                <Border Height="500" Background="Bisque" />
+            </anchorControl:AnchorItem>
+            <anchorControl:AnchorItem Header="测试2">
+                <Border Height="500" Background="Aqua" />
+            </anchorControl:AnchorItem>
+            <anchorControl:AnchorItem Header="测试3">
+                <Border Height="500" Background="LightGreen" />
+            </anchorControl:AnchorItem>
+            <anchorControl:AnchorItem Header="测试4">
+                <Border Height="500" Background="PaleVioletRed" />
+            </anchorControl:AnchorItem>
+            <anchorControl:AnchorItem Header="测试5">
+                <Border Height="500" Background="CornflowerBlue" />
+            </anchorControl:AnchorItem>
+            <anchorControl:AnchorItem Header="测试6">
+                <Border Height="500" Background="Thistle" />
+            </anchorControl:AnchorItem>
+        </anchorControl:Anchor>
+    </Grid>
+        
+</UserControl>

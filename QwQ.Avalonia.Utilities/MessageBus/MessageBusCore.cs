@@ -282,7 +282,8 @@ public static class MessageBus
             int count =
                 // 只移除特定标签的订阅
                 tag != null
-                    ? subscriptions.RemoveAll(s => s.Receiver == receiver && s.Tag == tag) :
+                    ? subscriptions.RemoveAll(s => s.Receiver == receiver && s.Tag == tag)
+                    :
                     // 移除所有该接收者的订阅
                     subscriptions.RemoveAll(s => s.Receiver == receiver);
 
