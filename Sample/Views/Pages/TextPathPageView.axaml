@@ -6,7 +6,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Sample.Views.Pages.TextPathPageView">
     <StackPanel Spacing="10" Margin="10">
-        <TextBox Name="TextBox" Watermark="输入文本" Text="我是字体描边" />
+        <TextBox Name="TextBox" PlaceholderText="输入文本" Text="我是字体描边" />
         <TextBlock Text="描边粗细：" />
         <NumericUpDown Minimum="0" Name="NumericUpDown" Value="5" />
         <TextBlock Text="字体大小：" />

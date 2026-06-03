@@ -37,19 +37,19 @@
                 <StackPanel Grid.Column="0" Spacing="5">
                     <TextBlock Text="姓名 *" FontSize="12" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding NewName}" 
-                             Watermark="输入姓名"/>
+                             PlaceholderText="输入姓名"/>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Spacing="5">
                     <TextBlock Text="电话" FontSize="12" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding NewPhone}" 
-                             Watermark="输入电话"/>
+                             PlaceholderText="输入电话"/>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="2" Spacing="5">
                     <TextBlock Text="邮箱" FontSize="12" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding NewEmail}" 
-                             Watermark="输入邮箱"/>
+                             PlaceholderText="输入邮箱"/>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="3" Spacing="5">
